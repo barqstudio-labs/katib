@@ -135,15 +135,16 @@
       card.type = 'button'; card.className = 'k-lesson';
       card.innerHTML =
         '<span class="k-lesson-top"><span class="k-lesson-title"></span>' +
-        (rec.best ? '<span class="k-badge"></span>' : '') + '</span>' +
+        ((rec.best || rec.done) ? '<span class="k-badge"></span>' : '') + '</span>' +
         '<span class="k-lesson-keys"></span>' +
         '<span class="k-lesson-sub"></span>';
       card.querySelector('.k-lesson-title').textContent = l.title;
       card.querySelector('.k-lesson-keys').textContent = l.keys;
       card.querySelector('.k-lesson-sub').textContent = rec.best
         ? 'أفضل نتيجة: ' + ar(rec.best) + ' كلمة/دقيقة بدقة ' + ar(Math.round(rec.acc || 0)) + '٪'
-        : 'لم تجرّبه بعد';
-      if (rec.best) card.querySelector('.k-badge').textContent = ar(rec.best) + ' ك/د';
+        : (rec.done ? 'خلصته' + (rec.acc ? ' بدقة ' + ar(Math.round(rec.acc)) + '٪' : '') : 'لم تجرّبه بعد');
+      var badge = card.querySelector('.k-badge');
+      if (badge) badge.textContent = rec.best ? ar(rec.best) + ' ك/د' : 'تم';
       card.addEventListener('click', function () { start(l); });
       box.appendChild(card);
     });
@@ -158,10 +159,11 @@
       if (r.acc) { accSum += r.acc; accN++; }
       if (r.done) done++;
     });
-    $('k-best-speed').textContent = ar(best);
-    $('k-avg-acc').textContent = ar(accN ? Math.round(accSum / accN) : 0) + '٪';
-    $('k-done-count').textContent = ar(done);
-    $('k-streak').textContent = ar(streak());
+    var st = streak();
+    $('k-best-speed').textContent = best ? ar(best) : '—';
+    $('k-avg-acc').textContent = accN ? ar(Math.round(accSum / accN)) + '٪' : '—';
+    $('k-done-count').textContent = done ? ar(done) : '—';
+    $('k-streak').textContent = st ? ar(st) : '—';
   }
 
   function streak() {
