@@ -1,0 +1,15 @@
+{
+  "name": "كاتِب — تعلّم الطباعة بالعربية",
+  "short_name": "كاتِب",
+  "description": "تعلّم الطباعة بالعربية على الكيبورد: دروس متدرّجة من الحروف إلى الجُمل، مع السرعة والدقة ومواضع الأصابع. يعمل بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1ea",
+  "theme_color": "#6d3fa8",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
