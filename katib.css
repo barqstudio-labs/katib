@@ -96,7 +96,7 @@ body {
 
 /* ---------- التمرين ---------- */
 .k-practice-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.k-progress { flex: 1; height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.k-progress { flex: 1; height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line-strong); }
 .k-progress span { display: block; height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width .15s linear; }
 .k-lesson-name { font-size: 13px; color: var(--ink-soft, #6c6459); white-space: nowrap; }
 
@@ -172,3 +172,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.k-footer { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.k-footer a { color: inherit; }
