@@ -21,18 +21,7 @@ jobs:
       - name: Render PNG icons from icon.svg
         run: |
           npm install --no-save @resvg/resvg-js
-          cat > /tmp/gen.mjs <<'JS'
-          import fs from 'node:fs';
-          import { Resvg } from '@resvg/resvg-js';
-          const svg = fs.readFileSync('icon.svg');
-          const out = [[192, 'icon-192.png'], [512, 'icon-512.png'], [180, 'apple-touch-icon.png']];
-          for (const [size, name] of out) {
-            const png = new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
-            fs.writeFileSync(name, png);
-            console.log(name, png.length);
-          }
-          JS
-          node /tmp/gen.mjs
+          node -e "const fs=require('fs');const {Resvg}=require('@resvg/resvg-js');const svg=fs.readFileSync('icon.svg');for(const [s,n] of [[192,'icon-192.png'],[512,'icon-512.png'],[180,'apple-touch-icon.png']]){const png=new Resvg(svg,{fitTo:{mode:'width',value:s}}).render().asPng();fs.writeFileSync(n,png);console.log(n,png.length);}"
       - name: Commit generated icons
         run: |
           git config user.name "github-actions[bot]"
