@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كاتِب — انتقل إلى أصابع</title>
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="3; url=https://barqstudio-labs.github.io/asabe/">
+<noscript><meta http-equiv="refresh" content="1; url=https://barqstudio-labs.github.io/asabe/"></noscript>
 <meta name="theme-color" content="#005b4f">
 <link rel="icon" href="https://barqstudio-labs.github.io/asabe/icon.svg" type="image/svg+xml">
 <style>
@@ -30,5 +30,28 @@
   <p>تمارين الطباعة العربية بقت في مكان واحد: دروس متدرّجة، قفل الدروس، نتيجة محفوظة لكل درس، اختبار سريع، وتمارين مولّدة.</p>
   <a href="https://barqstudio-labs.github.io/asabe/">افتح أصابع</a>
 </main>
+<script>
+(function () {
+  var target = 'https://barqstudio-labs.github.io/asabe/';
+  function go() { location.replace(target); }
+  (async function () {
+    try {
+      if ('serviceWorker' in navigator) {
+        var regs = await navigator.serviceWorker.getRegistrations();
+        for (var i = 0; i < regs.length; i++) {
+          if (regs[i].scope.indexOf('/katib/') === 0) { await regs[i].unregister(); }
+        }
+      }
+    } catch (e) {}
+    try {
+      var keys = await caches.keys();
+      await Promise.all(keys.filter(function (k) { return k.indexOf('katib-') === 0; }).map(function (k) { return caches.delete(k); }));
+    } catch (e) {}
+    go();
+  })();
+  setTimeout(go, 2500);
+})();
+</script>
+
 </body>
 </html>
