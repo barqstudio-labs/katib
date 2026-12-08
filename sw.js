@@ -1,41 +1,11 @@
-var CACHE = 'katib-v2';
-var PREFIX = 'katib-';
-var ASSETS = ['./', './index.html', './styles.css', './katib.css', './app.js', './nawa.js',
-  './manifest.webmanifest', './icon.svg'];
-self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
-});
+/* كاتِب اتوقف — عامل الخدمة ده بيفكّ تسجيل نفسه ويمسح كل الكاش عند أي زيارة. */
+self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k.indexOf(PREFIX) === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
-});
-// شبكة أولًا للـHTML والـCSS والـJS: أي إصلاح يوصل من غير ما نعتمد على رقم الكاش.
-// كاش أولًا للأيقونات والخطوط بس.
-self.addEventListener('fetch', function (e) {
-  var req = e.request;
-  if (req.method !== 'GET') return;
-  var url;
-  try { url = new URL(req.url); } catch (err) { return; }
-  if (url.origin !== self.location.origin) return;
-  var isStatic = /\.(png|jpe?g|svg|webp|ico|gif|woff2?|ttf|otf)$/i.test(url.pathname);
-  if (isStatic) {
-    e.respondWith(caches.match(req).then(function (hit) {
-      return hit || fetch(req).then(function (res) {
-        if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {}); }
-        return res;
-      });
-    }));
-    return;
-  }
-  e.respondWith(fetch(req).then(function (res) {
-    if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {}); }
-    return res;
-  }).catch(function () {
-    return caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      if (req.mode === 'navigate') return caches.match('./index.html');
-      return Response.error();
-    });
-  }));
+  e.waitUntil((async function () {
+    var keys = await caches.keys();
+    await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    try { await self.registration.unregister(); } catch (err) {}
+    var clients = await self.clients.matchAll({ type: 'window' });
+    clients.forEach(function (c) { try { c.navigate(c.url); } catch (err) {} });
+  })());
 });
